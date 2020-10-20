@@ -48,7 +48,11 @@ $(NAME):	$(OBJ)
 		ar rc $(NAME) $(OBJ)
 		cp libmy.a ../
 clean:
-	rm -f $(OBJ)
-	rm -f *.c~
+		rm -f *.o
+		rm -f *.c~
+		rm -f *.~
+		rm -f *.h~
+		rm -f *.gcno
+		rm -f *.gcda
 
 all:	clean all
