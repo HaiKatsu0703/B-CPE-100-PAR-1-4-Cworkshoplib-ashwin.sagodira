@@ -9,7 +9,7 @@ void my_putchar(char c);
 
 void exception(void)
 {
-    my_putchar('-');
+    //my_putchar('-');
     my_putchar('2');
     my_putchar('1');
     my_putchar('4');

@@ -1,31 +1,54 @@
 /*
 ** EPITECH PROJECT, 2020
-** MY_GETNBR.C
+** my_getnbr
 ** File description:
-** extract number in string
+** fonction importante
 */
+#include <stdio.h>
+#include <unistd.h>
+#include <criterion/criterion.h>
 
-
-int  my_getnbr(char  const *str)
+void my_putchar(char c)
 {
-    int first_digit;
-    int extracted_int;
-    int neg = 0;
-    for (first_digit = 0; str[first_digit] != '\0'; first_digit++) {
-        if (str[first_digit] >= '0' && str[first_digit] <= '9')
-            break;
-    }
-    if (str[first_digit - 1] == '-')
-        neg = 1;
-    for (int i = first_digit; str[i] != '\0'; i++) {
-        if (str[i] >= '0' && str[i] <= '9') {
-            extracted_int += str[i] - '0';
-            extracted_int *= 10;
-        } else {
-            break;
+    write(1, &c, 1);
+}
+int my_getnbr(char const *str)
+{
+    long result = 0;
+    int i = 0;
+    int op_negative = 0;
+
+    if(str[i] == '-'){
+        while (str[i] == '-') {
+            op_negative = 1;
+            i++;
         }
     }
-    if (neg)
-        extracted_int *= -1;
-    return extracted_int / 10;
+    while ((str[i] >= '0') && (str[i] <= '9')) {
+        result = result * 10 + (str[i] - '0');
+        i++;
+    }
+    if (op_negative == 1)
+        result = -1 * result;
+    if ((result >= 2147483647) || (result <= -2147483647)) {
+        my_putchar('0');
+        return 84;
+    }
+    printf("%d", (int)result);
+    return ((int)result);
 }
+/*
+int main()
+{
+	char str[] = "-1234";
+	my_getnbr(str);	
+	return 0;
+}
+*/
+/*
+Test(scrip_test, test)
+{
+	char str[] = "123456";
+	cr_assert_eq(my_getnbr(str), 123456);
+}
+*/

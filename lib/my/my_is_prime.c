@@ -10,13 +10,13 @@ int my_is_prime(int nb)
     int prime = 2;
 
     if (nb <= 1) {
-        return 0;
+        return 1;
     }
 
     while (nb % prime > 0) {
         prime++;
         if (prime == nb) {
-            return 1;
+            return 0;
         }
 
     }
