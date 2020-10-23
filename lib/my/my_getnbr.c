@@ -47,13 +47,15 @@ int main()
 {
     char str[] = "-1234";
     my_getnbr(str);
+    //printf("%s", str);   
     return 0;
 }
 */
+
 /*
 Test(scrip_test, test)
 {
-    char str[] = "12345";
-    cr_assert_eq(myget_nbr(str), 12345);
+    char str[] = "12345abcd";
+    cr_assert_eq(my_getnbr(str), 12345);
 }
 */

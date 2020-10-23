@@ -19,13 +19,13 @@ int my_strlen_cat(char const *str)
 
 char *my_strcat(char *dest , char  const *src)
 {
-    int dest_lenght = my_strlen_cat(dest);
-    int z = 0;
+    size_t dest_lenght = my_strlen_cat(dest);
+    size_t z;
     
     while (src[z] != '\0')
     {
-		z++;
         dest[dest_lenght + z] = src[z];
+        z++;
 	}
     dest[dest_lenght + z] = '\0';
     
@@ -36,7 +36,7 @@ char *my_strcat(char *dest , char  const *src)
 int main()
 {
     char dest [] = "yop";
-    char src [] = "lol";
+    char src [] = "lollolol";
     my_strcat(dest, src);
     printf("%s\n", dest, src);
     return 0;

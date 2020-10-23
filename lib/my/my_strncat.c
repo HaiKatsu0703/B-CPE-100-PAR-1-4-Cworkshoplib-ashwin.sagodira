@@ -7,6 +7,12 @@
 
 #include <stdio.h>
 #include <string.h>
+#include <unistd.h>
+
+void my_putchar_ncat(char c)
+{
+	write(1, &c, 1);
+}
 
 int my_strlen_ncat(char const *str)
 {
@@ -24,21 +30,21 @@ char *my_strncat(char *dest , char const *src , int nb)
     
     while ((z < nb) && (src[z] != '\0'))
     {
-		z++;
         dest[dest_length + z] = src[z];
+        z++;
 	}
     dest[dest_length + z] = '\0';
     
     return dest;
 }
 
-/*
+
 int main()
 {
     char dest [] = "Hello";
     char src [] = "world";
-    my_strncat(dest, src, 2);
+    my_strncat(dest, src, 5);
     printf("%s\n", dest, src);
     return 0;
 }
-*/
+
